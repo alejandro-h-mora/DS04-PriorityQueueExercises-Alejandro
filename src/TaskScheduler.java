@@ -17,12 +17,45 @@ public class TaskScheduler {
     public TaskScheduler() {
         // TODO: Initialize taskQueue with a custom Comparator
         // Hint: You'll need to compare multiple fields in sequence
-        
+
         taskQueue = new PriorityQueue<>(new Comparator<Task>() {
             @Override
             public int compare(Task t1, Task t2) {
                 // TODO: Implement comparison logic here
                 // Step 1: Compare priority levels (lower is higher priority)
+                if(t1.getPriorityLevel()>t2.getPriorityLevel()) {
+                    Integer x = t1.getPriorityLevel();
+                    Integer y = t2.getPriorityLevel();
+                    return x.compareTo(y);
+                }
+                else if(t1.getPriorityLevel()<t2.getPriorityLevel()) {
+                    Integer x = t1.getPriorityLevel();
+                    Integer y = t2.getPriorityLevel();
+                    return x.compareTo(y);
+                }
+                else if(t1.getPriorityLevel()==t2.getPriorityLevel()) {
+                    if (t1.getEstimatedMinutes()>t2.getEstimatedMinutes()) {
+                        Integer w = t1.getEstimatedMinutes();
+                        Integer v = t2.getEstimatedMinutes();
+                        return w.compareTo(v);
+                    }
+                    else if(t1.getEstimatedMinutes()<t2.getEstimatedMinutes()){
+                        Integer w = t1.getEstimatedMinutes();
+                        Integer v = t2.getEstimatedMinutes();
+                        return w.compareTo(v);
+                    }
+                    else if(t1.getEstimatedMinutes()==t2.getEstimatedMinutes()) {
+                        if(t1.getTaskName().length()>t2.getTaskName().length()){
+                            return t1.getTaskName().substring(0,t2.getTaskName().length()).compareTo(t2.getTaskName());
+                        }
+                        if(t1.getTaskName().length()>t2.getTaskName().length()) {
+                            return t1.getTaskName().compareTo(t2.getTaskName().substring(0,t1.getTaskName().length()));
+                        }
+                        else {
+                            return 0;
+                        }
+                    }
+                }
                 // Step 2: If priority is equal, compare estimated minutes (shorter first)
                 // Step 3: If both are equal, compare task names alphabetically
                 return 0; // REPLACE THIS
@@ -36,6 +69,7 @@ public class TaskScheduler {
      */
     public void addTask(Task t) {
         // TODO: Add the task to the priority queue
+        taskQueue.add(t);
     }
     
     /**
@@ -44,7 +78,7 @@ public class TaskScheduler {
      */
     public Task getNextTask() {
         // TODO: Remove and return the highest priority task
-        return null; // REPLACE THIS
+        return taskQueue.remove(); // REPLACE THIS
     }
     
     /**
@@ -55,10 +89,15 @@ public class TaskScheduler {
     public List<Task> getNextNTasks(int n) {
         // TODO: Return the next n tasks without removing them from the queue
         // Hint: You'll need to create a temporary copy of the queue
+
         List<Task> tasks = new ArrayList<>();
-        
+        for(int i = 0; i < n; i++){
+            tasks.add(taskQueue.remove());
+        }
+        for(int x = 0; x < tasks.size(); x++){
+            taskQueue.add(tasks.get(x));
+        }
         // Your implementation here
-        
         return tasks;
     }
     
@@ -67,6 +106,7 @@ public class TaskScheduler {
      */
     public void completeTask() {
         // TODO: Remove the highest priority task
+        taskQueue.remove();
     }
     
     /**
@@ -75,7 +115,7 @@ public class TaskScheduler {
      */
     public int getRemainingTasks() {
         // TODO: Return the size of the queue
-        return 0; // REPLACE THIS
+        return taskQueue.size(); // REPLACE THIS
     }
     
     /**
